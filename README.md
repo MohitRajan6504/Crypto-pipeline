@@ -7,7 +7,7 @@ time-series features, trains a classifier to predict next-day price direction,
 and refreshes itself daily via GitHub Actions. Includes an interactive
 dashboard for visualizing the data and the model's latest prediction.
 
-**Live demo:** _add your Streamlit Community Cloud link here once deployed_
+**Live demo:** [https://crypto-pipeline-svc5wdf8fkjydxpzcigg9w.streamlit.app/](https://crypto-pipeline-svc5wdf8fkjydxpzcigg9w.streamlit.app/)
 
 ## Why this project
 
