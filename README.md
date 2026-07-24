@@ -1,6 +1,6 @@
 # Crypto Market Data Pipeline & Price Direction Predictor
 
-![CI](https://github.com/YOUR_USERNAME/YOUR_REPO/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/MohitRajan6504/crypto-pipeline/actions/workflows/ci.yml/badge.svg)
 
 An automated pipeline that fetches daily cryptocurrency market data, engineers
 time-series features, trains a classifier to predict next-day price direction,
