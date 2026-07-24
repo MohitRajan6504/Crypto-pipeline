@@ -1,0 +1,21 @@
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]  # pyflakes, pycodestyle, import sorting
+ignore = ["E501"]  # line length handled by black instead
+
+[tool.black]
+line-length = 100
+target-version = ["py311"]
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+disallow_untyped_defs = false  # relaxed for a learning-focused project
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
