@@ -17,7 +17,35 @@ from pipeline.train_model import MODEL_PATH
 st.set_page_config(page_title="Crypto Price Pipeline", layout="wide")
 st.title("📈 Crypto Market Data Pipeline")
 
-coin_id = st.sidebar.text_input("CoinGecko coin id", value="bitcoin")
+# Popular coins mapped to their exact CoinGecko coin_id — avoids typos/guessing
+# on the slug (e.g. "Binance Coin" -> "binancecoin", "XRP" -> "ripple").
+POPULAR_COINS = {
+    "Bitcoin (BTC)": "bitcoin",
+    "Ethereum (ETH)": "ethereum",
+    "Solana (SOL)": "solana",
+    "Cardano (ADA)": "cardano",
+    "Dogecoin (DOGE)": "dogecoin",
+    "XRP": "ripple",
+    "Binance Coin (BNB)": "binancecoin",
+    "Polkadot (DOT)": "polkadot",
+    "Litecoin (LTC)": "litecoin",
+    "Other (type a CoinGecko coin id)": None,
+}
+
+choice = st.sidebar.selectbox("Coin", list(POPULAR_COINS.keys()))
+mapped_id = POPULAR_COINS[choice]
+
+if mapped_id is None:
+    coin_id = st.sidebar.text_input(
+        "CoinGecko coin id",
+        placeholder="e.g. shiba-inu",
+        help="Find the exact id in a coin's CoinGecko URL, e.g. coingecko.com/en/coins/<this-part>",
+    )
+    if not coin_id:
+        st.info("Enter a CoinGecko coin id in the sidebar to continue.")
+        st.stop()
+else:
+    coin_id = mapped_id
 
 rows = load_prices(coin_id)
 if not rows:
