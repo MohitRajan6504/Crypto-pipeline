@@ -48,11 +48,35 @@ else:
     coin_id = mapped_id
 
 rows = load_prices(coin_id)
+
 if not rows:
-    st.warning(
-        f"No data found for '{coin_id}'. Run "
-        f"`python -m pipeline.fetch_data --coin {coin_id}` first."
-    )
+    st.warning(f"No data found for '{coin_id}' yet.")
+
+    days = st.sidebar.slider("Days of history to fetch", 30, 365, 365)
+
+    if st.button(f"📥 Fetch & train '{coin_id}' now"):
+        from pipeline.fetch_data import run as fetch_run
+        from pipeline.train_model import train as train_run
+
+        try:
+            with st.spinner(f"Fetching {days} days of data for '{coin_id}' from CoinGecko..."):
+                fetch_run(coin_id, days)
+            with st.spinner("Training model on the fetched data..."):
+                train_run(coin_id)
+            st.success(f"Done! '{coin_id}' is ready.")
+            st.rerun()
+        except Exception as e:
+            st.error(
+                f"Couldn't fetch/train '{coin_id}': {e}\n\n"
+                "Double check the coin id matches CoinGecko exactly "
+                "(e.g. the slug in coingecko.com/en/coins/<this-part>)."
+            )
+    else:
+        st.caption(
+            "Or run manually: "
+            f"`python -m pipeline.fetch_data --coin {coin_id} --days {days}` "
+            f"then `python -m pipeline.train_model --coin {coin_id}`"
+        )
     st.stop()
 
 df = build_features(rows)
